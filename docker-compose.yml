@@ -1,0 +1,22 @@
+services:
+
+  nginx:
+    image: nginx:latest
+    container_name: sandbox-nginx
+
+    ports:
+      - "80:80"
+
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/conf.d:/etc/nginx/conf.d
+
+    networks:
+      - sandbox-network
+
+    restart: unless-stopped
+
+
+networks:
+  sandbox-network:
+    driver: bridge

@@ -1,0 +1,7 @@
+logs/
+envs/
+__pycache__/
+*.pyc
+.env
+daemon.out
+health_monitor.out
